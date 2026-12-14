@@ -1,61 +1,29 @@
+<p align="center">
+  <img src="docs/hero.svg" alt="Telegram Drive on a laptop: a dropped video uploads from the browser straight to Telegram over MTProto and shows up in My Drive; the file list filedb.json is sent to Telegram, pinned and the old copy deleted; then a folder is zipped in the browser and saved to Downloads" width="100%">
+</p>
+
 <div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=220&section=header&text=Telegram%20Drive&fontSize=60&fontColor=fff&animation=twinkling&fontAlignY=38&desc=Unlimited%20Serverless%20Cloud%20Storage%20via%20Telegram%20MTProto&descAlignY=62&descColor=fff" />
-
-<br/>
-
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&pause=1000&color=6CF7FF&center=true&vCenter=true&width=650&lines=☁️+Unlimited+Serverless+Cloud+Storage;🔐+100%25+Client-Side+%26+Zero-Backend;⚡+Direct+MTProto+WebSocket+via+GramJS;📂+Nested+Folders%2C+Colors+%26+Zip+Export;👁️+Rich+Media+Previews+%26+PWA+Support;🚀+User+%26+Bot+Account+Login+Modes)](https://git.io/typing-svg)
-
-<br/>
 
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![GramJS](https://img.shields.io/badge/GramJS-MTProto-0088cc?style=for-the-badge&logo=telegram&logoColor=white)](https://gram.js.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/atanucsejgec/Telegram.com?style=for-the-badge&color=yellow)](https://github.com/atanucsejgec/Telegram.com/stargazers)
-[![Issues](https://img.shields.io/github/issues/atanucsejgec/Telegram.com?style=for-the-badge&color=red)](https://github.com/atanucsejgec/Telegram.com/issues)
-[![Last Commit](https://img.shields.io/github/last-commit/atanucsejgec/Telegram.com?style=for-the-badge&color=green)](https://github.com/atanucsejgec/Telegram.com/commits)
-[![Website Link](https://img.shields.io/badge/🌐_Website_Link-Visit_Website-6CF7FF?style=for-the-badge)](https://atanucsejgec.github.io/Telegram.com/)
+[![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white)](https://atanu.tech/Telegram.com/)
 
-<br/>
+**Telegram Drive: a Google Drive–style cloud drive that keeps your files in your own Telegram. Unlimited, free, and 100% in your browser with no server of its own**
 
-> ☁️ **Telegram Drive Serverless** is a powerful, browser-based cloud storage application that transforms Telegram into your unlimited cloud backend — complete with folder hierarchies, search, rich media previews, ZIP exports, PWA support, and zero server-side dependencies.
+<a href="https://atanu.tech/Telegram.com/"><img src="docs/website.svg" alt="Visit the Telegram Drive website" width="266"></a>
 
-<br/>
-
-[🌐 Website Link](https://atanucsejgec.github.io/Telegram.com/) • [📖 Technical Architecture](Architecture.md) • [⚙️ Getting Started](#️-getting-started) • [✨ Features](#-features) • [🎯 Why Telegram Drive?](#-why-telegram-drive) • [📁 Structure](#-project-structure) • [🤝 Contribute](#-contributing)
+[🌐 Visit Website](https://atanu.tech/Telegram.com/) • [📖 Technical Architecture](Architecture.md) • [📝 Changelog](CHANGELOG.md) • [🐛 Report Bug](https://github.com/atanucsejgec/Telegram.com/issues/new) • [💡 Request Feature](https://github.com/atanucsejgec/Telegram.com/issues/new)
 
 </div>
 
 ---
 
-## 📖 Table of Contents
+## 🎯 Why Telegram Drive?
 
-- [📌 About](#-about)
-- [🎯 Why Telegram Drive?](#-why-telegram-drive)
-- [📸 Screenshots](#-screenshots)
-- [✨ Features](#-features)
-- [🛠️ Tech Stack](#️-tech-stack)
-- [🏗️ Architecture](#️-architecture)
-- [⚙️ Getting Started](#️-getting-started)
-- [📁 Project Structure](#-project-structure)
-- [🗺️ Roadmap](#️-roadmap)
-- [🤝 Contributing](#-contributing)
-- [👥 Contributors](#-contributors)
-- [📄 License](#-license)
-- [📬 Contact](#-contact)
-
----
-
-## 📌 About
-
-**Telegram Drive Serverless** is a full-featured, Google Drive–style web application built on top of Telegram's infrastructure. It provides unlimited cloud file storage completely free of charge, running **100% inside your browser**.
-
-By leveraging [GramJS](https://gram.js.org/), the app establishes direct MTProto WebSocket connections with Telegram data centers. Your files, login credentials, and session strings are stored locally in your browser — ensuring **zero middleman servers, zero data tracking, and maximum privacy**.
-
-### 🎯 Why Telegram Drive?
+The app talks to Telegram's data centers directly over MTProto WebSockets ([GramJS](https://gram.js.org/)). Your files, login and session stay between your browser and Telegram: no middleman server, no tracking.
 
 <table>
   <tr>
@@ -102,27 +70,17 @@ By leveraging [GramJS](https://gram.js.org/), the app establishes direct MTProto
 
 ---
 
-## 📸 Screenshots
-
-> 💡 A sleek, modern Google Drive inspired interface designed for high productivity and seamless file management.
-
-<div align="center">
-
-  ### 🖥️ Main Cloud Drive View
-  <br>
-  <img alt="Drive Main View" src="https://user-images.githubusercontent.com/placeholder/drive-main-preview.png" width="90%" />
-
-  <br><br>
-
-  ### 📱 Messenger Attachment & Scanner View
-  <br>
-  <img alt="Messenger View" src="https://user-images.githubusercontent.com/placeholder/messenger-view-preview.png" width="90%" />
-
-</div>
-
----
-
 ## ✨ Features
+
+### 🔐 Log in your way
+
+<p align="center"><img src="docs/login.svg" alt="Two ways to log in: a user account (phone number, login code, 2FA password; files go to Saved Messages) or a bot account (bot token and a channel ID where the bot is an admin; files go to that private channel with the pinned filedb.json). The session stays in the browser's localStorage" width="100%"></p>
+
+### 📥 Big files stream straight to disk
+
+<p align="center"><img src="docs/download.svg" alt="GramJS iterDownload brings a file in 1 MB chunks; with showSaveFilePicker they stream straight to disk, otherwise the Service Worker streams it as a download, and only as a last resort is it loaded into memory, with a warning over 500 MB" width="100%"></p>
+
+### 🧰 Everything else
 
 <table>
   <tr>
@@ -181,15 +139,48 @@ By leveraging [GramJS](https://gram.js.org/), the app establishes direct MTProto
 
 ---
 
-## 🛠️ Tech Stack
+## ⚙️ Setup
+
+Just open the [website](https://atanu.tech/Telegram.com/) and log in. To run it yourself:
+
+**Prerequisites**
+
+- Node.js 18+ and `npm`
+- Telegram API credentials (`api_id` and `api_hash`) from [my.telegram.org](https://my.telegram.org)
+
+```bash
+git clone https://github.com/atanucsejgec/Telegram.com.git
+cd Telegram.com
+npm install
+```
+
+Optional: a `.env` file in the project root, so you don't type the credentials on the login screen:
+
+```env
+VITE_TELEGRAM_API_ID=1234567
+VITE_TELEGRAM_API_HASH=your_api_hash_here
+```
+
+---
+
+## 🛠️ Build / Run
+
+```bash
+npm run dev        # dev server, then open http://localhost:3000
+npm run build      # production build into dist/
+npm run preview    # preview the build
+npm run deploy     # build and publish dist/ to GitHub Pages
+```
+
+---
+
+## 🏗️ Tech Stack
 
 <div align="center">
 
 [![My Skills](https://skillicons.dev/icons?i=html,css,js,vite,git,github&theme=dark)](https://skillicons.dev)
 
 </div>
-
-<br/>
 
 | Category | Technology |
 |---|---|
@@ -198,15 +189,15 @@ By leveraging [GramJS](https://gram.js.org/), the app establishes direct MTProto
 | ⚡ Application Logic | Vanilla JavaScript (ES Modules, no heavy frameworks) |
 | ✈️ Telegram API | [GramJS (`telegram`)](https://gram.js.org/) MTProto Client |
 | 📦 Build Tool | [Vite](https://vitejs.dev/) + `vite-plugin-node-polyfills` |
-| 📦 Compression | [fflate](https://github.com/10142923/fflate) for client-side ZIP packaging |
+| 📦 Compression | [fflate](https://github.com/101arrowz/fflate) for client-side ZIP packaging |
 | 💾 Local Caching | HTML5 `IndexedDB` Engine (`idb-cache.js`) |
 | 📱 PWA & Offline | Web App Manifest & ServiceWorker Shell (`sw.js`) |
 
 ---
 
-## 🏗️ Architecture
+## 🗺️ Architecture
 
-Telegram Drive Serverless uses a client-side architecture with zero intermediary servers.
+Telegram Drive uses a client-side architecture with zero intermediary servers. More detail in [Architecture.md](Architecture.md).
 
 ### 📐 Application Flow
 
@@ -271,55 +262,6 @@ sequenceDiagram
 
 ---
 
-## ⚙️ Getting Started
-
-### Prerequisites
-
-- ✅ Any modern web browser (Chrome, Firefox, Edge, Safari)
-- ✅ Node.js (v18+) & `npm` installed
-- ✅ Telegram API credentials (`api_id` & `api_hash`) from [my.telegram.org](https://my.telegram.org)
-
-### Quick Start
-
-**1. Clone the repository**
-
-```bash
-git clone https://github.com/atanucsejgec/Telegram.com.git
-cd Telegram.com
-```
-
-**2. Install dependencies**
-
-```bash
-npm install
-```
-
-**3. Set up environment variables (Optional)**
-
-Create a `.env` file in the project root:
-
-```env
-VITE_TELEGRAM_API_ID=1234567
-VITE_TELEGRAM_API_HASH=your_api_hash_here
-```
-
-**4. Start local development server**
-
-```bash
-npm run dev
-```
-
-Open `http://localhost:3000` in your browser.
-
-**5. Production Build & Preview**
-
-```bash
-npm run build
-npm run preview
-```
-
----
-
 ## 📁 Project Structure
 
 ```
@@ -332,9 +274,12 @@ Telegram Drive Serverless/
 ├── 📄 package.json            # Dependencies & npm build scripts
 ├── 📄 vite.config.js          # Vite bundler & Node polyfill configuration
 │
+├── 📂 docs/                # README pictures (animated SVG)
+│
 ├── 📂 public/
 │   ├── 📱 manifest.json       # Web App Manifest for PWA installation
 │   ├── ⚡ sw.js               # ServiceWorker offline app-shell cache
+│   ├── 📥 sw-download.js      # ServiceWorker download stream for big files
 │   └── 🖼️ favicon2.png        # Telegram Drive custom icon
 │
 ├── 📂 css/
@@ -349,34 +294,21 @@ Telegram Drive Serverless/
 
 ---
 
-## 🗺️ Roadmap
+## 🚀 How to Use
 
-```mermaid
-graph LR
-    subgraph DONE["✅ Completed"]
-        A[Zero-Backend Serverless Architecture]
-        B[GramJS MTProto Direct Transmission]
-        C[Nested Folder Hierarchy & Color Tags]
-        D[Rich Media In-App Previews]
-        E[IndexedDB Thumbnail Caching]
-        F[PWA Manifest & ServiceWorker]
-        G[ZIP Folder Compression Export]
-        H[Telegram Chat Scanner & Albums]
-        I[Context-Aware Search & Shortcuts]
-    end
+1. Open the [website](https://atanu.tech/Telegram.com/) (or `npm run dev`)
+2. Log in with your **phone number** (files go to Saved Messages) or a **bot token + Channel ID** (files go to a private channel; add the bot as an admin with posting rights)
+3. Drag files or whole folders into My Drive, or press `Ctrl+U`
+4. Right-click a file or folder to rename, move, star, color, download, or download a folder as `.zip`
+5. Open **Messenger** to see every attachment in your chats and import it into Drive
+6. Install it as an app from the browser's install button (PWA)
 
-    subgraph PLAN["📋 Planned"]
-        J[Parallel Chunked Uploads]
-        K[AES-256 Client Encryption]
-        L[WebDAV Protocol Bridge]
-        M[Built-in PDF Annotator]
-    end
+**Keyboard:** `Ctrl+U` upload · `F2` rename · `Backspace` go back · `Tab` switch view · `Esc` close
 
-    DONE --> PLAN
-```
+---
 
-| Status | Feature |
-|---|---|
+## 📌 Roadmap
+
 | ✅ Done | 100% Client-side serverless MTProto connection via GramJS |
 | ✅ Done | Saved Messages (User) & Channel (Bot) storage backends |
 | ✅ Done | Full folder management (create, nested trees, rename, move, color tags) |
@@ -393,42 +325,43 @@ graph LR
 
 ---
 
+## ❓ FAQ
+
+**Q: Where are my files stored?**
+In your own Telegram: Saved Messages (user login) or your private channel (bot login). The folder tree is the `filedb.json` file in a message with the `#TelegramDriveDatabase` caption. Don't delete that message.
+
+**Q: Does any server see my login?**
+No. The session is kept in your browser's `localStorage` and the app talks to Telegram directly.
+
+**Q: Why can't I use Messenger with a bot login?**
+The Messenger view reads your chats, which needs a user (phone) session.
+
+**Q: Is it really unlimited?**
+It uses Telegram's normal cloud storage, so Telegram's own per-file limits apply.
+
+---
+
 ## 🤝 Contributing
 
-Contributions, issues, and feature requests are welcome! 🚀
+Contributions, issues and feature requests are welcome! Fork the repo, create a branch (`git checkout -b feature/AmazingFeature`), commit, push and open a Pull Request.
 
-```mermaid
-gitGraph
-   commit id: "Initial Commit"
-   branch feature/NewFeature
-   checkout feature/NewFeature
-   commit id: "Add feature"
-   commit id: "Test & build"
-   checkout main
-   merge feature/NewFeature id: "Merge PR"
-   commit id: "Release v1.0.0"
-```
+- Use clean **Vanilla JavaScript (ES Modules)**; avoid heavy frontend frameworks.
+- Run `npm run build` before a PR to check the bundle builds.
+- Use conventional commits (`feat:`, `fix:`, `docs:`, `style:`).
 
-1. **Fork** the repository
-2. **Create** your feature branch:
-   ```bash
-   git checkout -b feature/AmazingFeature
-   ```
-3. **Commit** your changes:
-   ```bash
-   git commit -m 'feat: Add some AmazingFeature'
-   ```
-4. **Push** to the branch:
-   ```bash
-   git push origin feature/AmazingFeature
-   ```
-5. **Open** a Pull Request 🎉
+---
 
-### 📋 Guidelines
+## 👨‍💻 Developer
 
-- Use clean **Vanilla JavaScript (ES Modules)** — avoid adding heavy frontend frameworks.
-- Run `npm run build` to verify bundling succeeds cleanly before submitting PRs.
-- Follow conventional commit style (`feat:`, `fix:`, `docs:`, `style:`).
+<div align="center">
+
+**Atanu Biswas**
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/atanucsejgec)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/atanu-biswas-58aa0b28b/)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/atanubiswas7450/)
+
+</div>
 
 ---
 
@@ -438,51 +371,27 @@ gitGraph
 
 [![Contributors](https://contrib.rocks/image?repo=atanucsejgec/Telegram.com)](https://github.com/atanucsejgec/Telegram.com/graphs/contributors)
 
-*Made with [contrib.rocks](https://contrib.rocks)*
-
 </div>
 
 ---
 
-## 📄 License
+## 🙏 Acknowledgements
 
-Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for more information.
-
-```text
-MIT License
-
-Copyright (c) 2026 Atanu Biswas
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction...
-```
-
----
-
-## 📬 Contact
-
-<div align="center">
-
-**Atanu Biswas**
-
-[![GitHub](https://img.shields.io/badge/GitHub-atanucsejgec-181717?style=for-the-badge&logo=github)](https://github.com/atanucsejgec)
-[![Project](https://img.shields.io/badge/Project-Telegram.com-6CF7FF?style=for-the-badge&logo=telegram)](https://github.com/atanucsejgec/Telegram.com)
-
-📌 **Repository Link:** [https://github.com/atanucsejgec/Telegram.com](https://github.com/atanucsejgec/Telegram.com)
-
-🌐 **Live Website:** [https://atanucsejgec.github.io/Telegram.com/](https://atanucsejgec.github.io/Telegram.com/)
-
-</div>
+* [GramJS](https://gram.js.org/), the MTProto client for JavaScript
+* [fflate](https://github.com/101arrowz/fflate), for ZIP in the browser
+* [Vite](https://vitejs.dev/)
+* Telegram, for the cloud
 
 ---
 
 <div align="center">
 
-### ⭐ If Telegram Drive helps you, please consider giving it a star! ⭐
+⭐ If Telegram Drive helps you, please star the repository! ⭐
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=120&section=footer"/>
+[🌐 Visit Website](https://atanu.tech/Telegram.com/) • [📖 Technical Architecture](Architecture.md) • [📝 Changelog](CHANGELOG.md)
 
 </div>
 
-
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2AABEE,100:6CF7FF&height=120&section=footer&animation=fadeIn" width="100%"/>
+</p>
