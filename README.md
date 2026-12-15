@@ -10,6 +10,7 @@
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![GramJS](https://img.shields.io/badge/GramJS-MTProto-0088cc?style=for-the-badge&logo=telegram&logoColor=white)](https://gram.js.org/)
 [![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white)](https://atanu.tech/Telegram.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 **Telegram Drive: a Google Drive–style cloud drive that keeps your files in your own Telegram. Unlimited, free, and 100% in your browser with no server of its own**
 
@@ -372,6 +373,14 @@ Contributions, issues and feature requests are welcome! Fork the repo, create a 
 [![Contributors](https://contrib.rocks/image?repo=atanucsejgec/Telegram.com)](https://github.com/atanucsejgec/Telegram.com/graphs/contributors)
 
 </div>
+
+---
+
+## 📄 License
+
+Released under the [MIT License](LICENSE).
+
+The built web app (the deployed bundle) also includes third-party code under its own licenses — notably [`@cryptography/aes`](https://www.npmjs.com/package/@cryptography/aes) (GPL-3.0-or-later), pulled in by GramJS — so the bundle as a whole follows those terms.
 
 ---
 
