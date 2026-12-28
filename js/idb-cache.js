@@ -1,64 +1,42 @@
-// IndexedDB Cache for Telegram Drive Thumbnails & Micro-Previews
-const DB_NAME = 'TG_Drive_Cache';
-const DB_VERSION = 1;
-const STORE_NAME = 'thumbnails';
+// Keeps preview pictures in the browser's database, so that a folder shows them at once next time.
 
-let dbPromise = null;
+const DB_NAME = "TG_Drive_Cache";
+const STORE = "thumbnails";
+const VERSION = 2; // the keys of version 1 didn't say which account a picture came from
 
-function getDB() {
-  if (dbPromise) return dbPromise;
-  dbPromise = new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, DB_VERSION);
-    request.onupgradeneeded = (e) => {
-      const db = e.target.result;
-      if (!db.objectStoreNames.contains(STORE_NAME)) {
-        db.createObjectStore(STORE_NAME);
-      }
-    };
-    request.onsuccess = (e) => resolve(e.target.result);
-    request.onerror = (e) => reject(e.target.error);
-  });
-  return dbPromise;
-}
+export class ThumbCache {
+  #db = null;
 
-export async function getThumbFromIDB(fileId) {
-  try {
-    const db = await getDB();
-    return new Promise((resolve) => {
-      const tx = db.transaction(STORE_NAME, 'readonly');
-      const store = tx.objectStore(STORE_NAME);
-      const req = store.get(fileId);
-      req.onsuccess = () => resolve(req.result || null);
-      req.onerror = () => resolve(null);
+  get(key) { return this.#run("readonly", (store) => store.get(key)); }
+  set(key, blob) { return this.#run("readwrite", (store) => store.put(blob, key)); }
+  clear() { return this.#run("readwrite", (store) => store.clear()); }
+
+  /** All methods reject if the browser has no database for us. The pictures then come from Telegram each time. */
+  #open() {
+    this.#db ??= new Promise((resolve, reject) => {
+      const request = indexedDB.open(DB_NAME, VERSION);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (db.objectStoreNames.contains(STORE)) db.deleteObjectStore(STORE);
+        db.createObjectStore(STORE);
+      };
+      request.onsuccess = () => {
+        request.result.onversionchange = () => request.result.close(); // lets a newer version in another tab start
+        resolve(request.result);
+      };
+      request.onerror = () => reject(request.error);
+      request.onblocked = () => reject(new Error("Another tab still uses an older version of the picture cache."));
     });
-  } catch (e) {
-    console.warn('IDB get error:', e);
-    return null;
+    return this.#db;
   }
-}
 
-export async function saveThumbToIDB(fileId, blob) {
-  try {
-    const db = await getDB();
-    return new Promise((resolve) => {
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      const store = tx.objectStore(STORE_NAME);
-      const req = store.put(blob, fileId);
-      req.onsuccess = () => resolve(true);
-      req.onerror = () => resolve(false);
+  async #run(mode, action) {
+    const db = await this.#open();
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction(STORE, mode);
+      const request = action(transaction.objectStore(STORE));
+      transaction.oncomplete = () => resolve(request.result);
+      transaction.onerror = transaction.onabort = () => reject(transaction.error);
     });
-  } catch (e) {
-    console.warn('IDB put error:', e);
-    return false;
-  }
-}
-
-export async function clearThumbCache() {
-  try {
-    const db = await getDB();
-    const tx = db.transaction(STORE_NAME, 'readwrite');
-    tx.objectStore(STORE_NAME).clear();
-  } catch (e) {
-    console.warn('IDB clear error:', e);
   }
 }

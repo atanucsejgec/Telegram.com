@@ -1,0 +1,43 @@
+/* Opening the drive, and the login. */
+
+.start {
+  position: fixed; inset: 0; display: grid; place-content: safe center; justify-items: center; gap: 28px; padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+  overflow: auto; background: var(--bg-frame);
+}
+.start.leaving { opacity: 0; transition: opacity 160ms 160ms; }
+.start-brand { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.start-brand h1 { margin-top: 18px; font-size: 26px; font-weight: 700; letter-spacing: -.01em; }
+.start-brand p { color: var(--text-soft); }
+.mosaic { width: 176px; height: 176px; color: var(--text-soft); }
+.start-body { width: min(400px, 100%); }
+
+.start-status { min-height: 1.45em; color: var(--text); text-align: center; }
+.start-problem { display: grid; gap: 8px; text-align: center; }
+.start-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+
+.login { display: grid; gap: 16px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg-card); }
+.login fieldset { display: grid; gap: 16px; }
+.login .form-error { margin-top: 0; }
+.login-number { color: var(--text-strong); font-weight: 550; }
+.login-number .link { margin-left: 8px; }
+.login-hint { color: var(--text-soft); overflow-wrap: anywhere; }
+.login-help { text-align: center; }
+.login input.code { font-size: 22px; font-weight: 600; letter-spacing: .24em; text-align: center; }
+.fold summary { width: fit-content; color: var(--text-strong); font-weight: 550; cursor: pointer; }
+.fold[open] summary { margin-bottom: 12px; }
+.fold p { margin-bottom: 12px; color: var(--text-soft); }
+.fold .field + .field { margin-top: 12px; }
+.credentials { padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+
+/* With enough room the logo stands beside the form. */
+@media (min-width: 900px) {
+  .start[data-step=form] { grid-template-columns: 320px 400px; align-items: center; gap: 88px; }
+  .start[data-step=form] .start-brand { justify-items: start; text-align: left; }
+  .start[data-step=form] .start-brand h1 { font-size: 34px; }
+  .start[data-step=form] .mosaic { width: 264px; height: 264px; }
+}
+@media (max-width: 899px) {
+  .start[data-step=form] { place-content: start center; gap: 20px; }
+  .start[data-step=form] .mosaic { width: 72px; height: 72px; }
+  .start[data-step=form] .start-brand h1 { margin-top: 8px; font-size: 22px; }
+}

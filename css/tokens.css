@@ -1,0 +1,60 @@
+/* Colour tokens of a product UI. Made by palette.py of the website-ux skill.
+   accent #2aabee · neutral hue 262, chroma 0.009
+   Use only these names in the page. After changing a value: python3 palette.py check THIS_FILE
+   Force a mode with <html data-mode="dark">, pick a theme with <html data-theme="NAME">.
+   White text on the accent itself has only 2.57:1 and dark text 6.64:1, so the main button uses step 600 of its scale (#0077ab). To keep the accent itself as the fill, try --label dark.
+   Chart colours: lightness 0.640, chroma 0.110 in light; 0.740, 0.127 in dark; hue step 51.
+*/
+:root {
+  color-scheme: light dark;
+
+  /* layer 1: neutrals. Four grounds, one state, two lines, three text levels */
+  --bg-frame:      light-dark(#f0f4fa, #080a0e);   /* sidebar and top bar: the anchor */
+  --bg-page:       light-dark(#f7faff, #121418);   /* the work area */
+  --bg-card:       light-dark(#ffffff, #1d1f24);   /* cards, panels, menus, dialogs */
+  --bg-fill:       light-dark(#e8ebf1, #292b30);   /* chips, everyday buttons, a hovered row */
+  --bg-fill-hover: light-dark(#e0e3e9, #34373b);   /* hover of a fill, a selected row */
+  --line:          light-dark(#d6d9df, #3d4045);   /* edge of a card, divider */
+  --line-strong:   light-dark(#898c92, #676a70);   /* edge of a field, checkbox or switch (3:1) */
+  --text-strong:   light-dark(#191c20, #ebeff5);   /* headings, the numbers that matter */
+  --text:          light-dark(#2b2e32, #d1d4da);   /* most text */
+  --text-soft:     light-dark(#55585d, #a1a5aa);   /* subtext, captions, placeholders */
+
+  /* layer 2: the accent, by job */
+  --accent:        light-dark(#0077ab, #2aabee);   /* fill of the main button, the selected mark */
+  --on-accent:     light-dark(#ffffff, #080a0e);   /* label on that fill */
+  --accent-hover:  light-dark(#00628e, #7fcbfb);   /* the fill when hovered */
+  --accent-text:   light-dark(#00628e, #7fcbfb);   /* links and words in this colour, icons, dots, the focus ring */
+  --accent-soft:   light-dark(#d8efff, #003d5a);   /* pale ground of a badge or a selected item */
+  --focus:         light-dark(#00628e, #7fcbfb);   /* focus ring: 3:1 on every ground */
+
+  /* layer 3: meaning. Always with a word or an icon */
+  --danger:        light-dark(#d73431, #f77368);   /* filled danger badge or button */
+  --on-danger:     light-dark(#ffffff, #080a0e);   /* label on that fill */
+  --danger-hover:  light-dark(#aa0f16, #ffa69b);   /* the fill when hovered */
+  --danger-text:   light-dark(#aa0f16, #ffa69b);   /* danger words, icons and dots on any ground */
+  --danger-soft:   light-dark(#ffe4e0, #6a0f0f);   /* pale ground of danger chips and alerts */
+  --warning:       light-dark(#efa831, #efa831);   /* filled warning badge or button */
+  --on-warning:    light-dark(#191c20, #080a0e);   /* label on that fill */
+  --warning-text:  light-dark(#7b5100, #d79100);   /* warning words, icons and dots on any ground */
+  --warning-soft:  light-dark(#ffe7c8, #4d3100);   /* pale ground of warning chips and alerts */
+  --success:       light-dark(#00853c, #64b778);   /* filled success badge or button */
+  --on-success:    light-dark(#ffffff, #080a0e);   /* label on that fill */
+  --success-text:  light-dark(#006e30, #64b778);   /* success words, icons and dots on any ground */
+  --success-soft:  light-dark(#def1e1, #01451b);   /* pale ground of success chips and alerts */
+  --info:          light-dark(#0074b8, #5fa8e4);   /* filled info badge or button */
+  --on-info:       light-dark(#ffffff, #080a0e);   /* label on that fill */
+  --info-text:     light-dark(#005f98, #5fa8e4);   /* info words, icons and dots on any ground */
+  --info-soft:     light-dark(#ddeefc, #003b61);   /* pale ground of info chips and alerts */
+
+  /* layer 3: chart series. One lightness, one chroma, hue apart */
+  --chart-1:       light-dark(#4195c7, #50b6f1);   /* chart series: label each one, colour is not the only sign */
+  --chart-2:       light-dark(#c67261, #f08b77);
+  --chart-3:       light-dark(#6f9b55, #87bd68);
+  --chart-4:       light-dark(#8a80cb, #a99df6);
+  --chart-5:       light-dark(#ac8632, #d1a33f);
+  --chart-6:       light-dark(#b970a0, #e08ac3);
+  --chart-7:       light-dark(#0fa196, #15c4b7);
+}
+:root[data-mode="light"] { color-scheme: light; }
+:root[data-mode="dark"] { color-scheme: dark; }

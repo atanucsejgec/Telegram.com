@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "demo": "vite --mode demo",
+    "test": "node --test tests/*.test.js",
     "build": "vite build",
     "preview": "vite preview",
     "predeploy": "npm run build",
@@ -11,8 +13,7 @@
   },
   "dependencies": {
     "buffer": "^6.0.3",
-    "fflate": "^0.8.3",
-    "telegram": "^2.19.7"
+    "telegram": "^2.26.22"
   },
   "devDependencies": {
     "gh-pages": "^6.3.0",
