@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/hero.svg" alt="Telegram Drive on a laptop: a dropped video uploads from the browser straight to Telegram over MTProto and shows up in My Drive; the file list filedb.json is sent to Telegram, pinned and the old copy deleted; then a folder is zipped in the browser and saved to Downloads" width="100%">
+  <img src="docs/hero.svg" alt="Telegram Drive on a laptop: a dropped video uploads from the browser straight to Telegram over MTProto and shows up in My Drive; the file list filedb.json is sent to Telegram and the old copy deleted; then a folder is zipped in the browser and saved to Downloads" width="100%">
 </p>
 
 <div align="center">
@@ -35,7 +35,7 @@ The app talks to Telegram's data centers directly over MTProto WebSockets ([Gram
   <tr>
     <td align="center">☁️</td>
     <td><b>Unlimited Free Storage</b></td>
-    <td>Store unlimited files, documents, and media back-ended by Telegram's distributed cloud infrastructure without subscription fees.</td>
+    <td>As many files as you like, without a subscription. One file can have up to 2 GB, or 4 GB with Telegram Premium.</td>
   </tr>
   <tr>
     <td align="center">⚡</td>
@@ -50,7 +50,7 @@ The app talks to Telegram's data centers directly over MTProto WebSockets ([Gram
   <tr>
     <td align="center">👁️</td>
     <td><b>Rich Media Previews</b></td>
-    <td>Instant in-app previewing for images, video, audio playback, PDF documents, and code files with IndexedDB thumbnail caching.</td>
+    <td>Images, video, audio, PDFs, texts and code open in the app. Videos play while they load. Thumbnails are kept in the browser.</td>
   </tr>
   <tr>
     <td align="center">🔐</td>
@@ -60,14 +60,31 @@ The app talks to Telegram's data centers directly over MTProto WebSockets ([Gram
   <tr>
     <td align="center">📦</td>
     <td><b>ZIP Export & Bulk Download</b></td>
-    <td>Export entire nested folder structures as <code>.zip</code> archives client-side via <code>fflate</code> or queue multi-file batch downloads.</td>
+    <td>Download whole folders with everything in them as a <code>.zip</code>, written piece by piece in the browser, even when it is larger than 4 GB.</td>
   </tr>
   <tr>
     <td align="center">📱</td>
     <td><b>PWA Offline Support</b></td>
-    <td>Install as a native desktop/mobile web app with Web App Manifest and ServiceWorker app-shell caching.</td>
+    <td>Install it on a computer or phone like any other app. The app itself also starts without a connection.</td>
   </tr>
 </table>
+
+---
+
+## 📸 Screenshots
+
+All pictures show the demo with sample files (`npm run demo`).
+
+<p align="center"><img src="docs/screenshots/drive.webp" alt="My Drive in the light theme: folders in different colours, pictures with thumbnails, and other files with their type and small squares that show how big they are" width="100%"></p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/chats.webp" alt="Chats and Channels in the dark theme: the list of chats, and a chat with two pictures and links"></td>
+    <td width="50%"><img src="docs/screenshots/storage.webp" alt="Storage Analytics: how much every kind of file takes up, and a table of the largest files"></td>
+  </tr>
+</table>
+
+<p align="center"><img src="docs/screenshots/phone.webp" alt="Three phone screens: tiles in the light theme, a list in the dark theme, and the menu of a file" width="82%"></p>
 
 ---
 
@@ -79,62 +96,54 @@ The app talks to Telegram's data centers directly over MTProto WebSockets ([Gram
 
 ### 📥 Big files stream straight to disk
 
-<p align="center"><img src="docs/download.svg" alt="GramJS iterDownload brings a file in 1 MB chunks; with showSaveFilePicker they stream straight to disk, otherwise the Service Worker streams it as a download, and only as a last resort is it loaded into memory, with a warning over 500 MB" width="100%"></p>
+<p align="center"><img src="docs/download.svg" alt="A file arrives in pieces of 1 MB, four at a time. In Chrome and Edge, files from 100 MB go straight to the disk. Smaller files and other browsers use the Service Worker, which makes a normal download of them. Only without it are files up to 500 MB collected in memory" width="100%"></p>
 
 ### 🧰 Everything else
 
 <table>
   <tr>
     <td>📤 <b>Folder & File Upload</b></td>
-    <td>Upload individual files or full directory trees with drag-and-drop support; folder hierarchy is recreated automatically</td>
+    <td>Choose or drop files and whole folders. Six pieces travel at a time, and every transfer can be paused, resumed and tried again. If you close the page too early, it warns you first</td>
   </tr>
   <tr>
     <td>🗂 <b>Complete File Management</b></td>
-    <td>Nested folders, color coding, star items, trash/restore, batch selection bar, and right-click context menu actions</td>
+    <td>Nested folders with colours, stars, copies, moving by drag and drop, trash with undo, a bar for many files at once, and a menu on right-click or long press</td>
   </tr>
   <tr>
-    <td>👁 <b>Rich Media Previews</b></td>
-    <td>In-app viewers for photos, video streaming, audio player, PDF rendering, and syntax-highlighted code files</td>
+    <td>🔁 <b>Several Tabs and Devices</b></td>
+    <td>Changes made in another tab or on another device are merged, not overwritten. A sign at the top tells when everything is saved in Telegram</td>
   </tr>
   <tr>
-    <td>✈️ <b>Telegram Chat Scanner</b></td>
-    <td>Flat view of all attachments in Telegram chats with one-click <b>Import</b> into Drive, deep link jumping, and message highlighting</td>
+    <td>✈️ <b>Drive All Files</b></td>
+    <td>Every file in your storage chat, also those you sent there with another Telegram app, with <b>Add to My Drive</b></td>
   </tr>
   <tr>
-    <td>🖼️ <b>Grouped Album Displays</b></td>
-    <td>Message bubbles with multiple attachments (Telegram albums) group automatically with individual download actions</td>
+    <td>💬 <b>Chats & Channels</b></td>
+    <td>Read and write in your chats, open albums and files, send a file from the drive to a chat, and open <code>t.me</code> links at the right message</td>
   </tr>
   <tr>
-    <td>📥 <b>Bulk Queue & ZIP Export</b></td>
-    <td>Queue batch downloads or compress complex folder structures into <code>.zip</code> archives in real time using <code>fflate</code></td>
+    <td>🔎 <b>Search & Sort</b></td>
+    <td>The search looks through all folders. In the chats the same field finds files in every chat</td>
   </tr>
   <tr>
-    <td>🔎 <b>Context Search & Sort</b></td>
-    <td>Header search bar dynamically switches between Drive file filtering and Messenger chat scanning</td>
+    <td>📊 <b>Storage Analytics</b></td>
+    <td>How much every kind of file takes up, and the largest files with their folders</td>
   </tr>
   <tr>
-    <td>⌨️ <b>Keyboard Shortcuts</b></td>
-    <td>Fast keyboard navigation: <code>Ctrl+U</code> Upload, <code>F2</code> Rename, <code>Backspace</code> Go back, <code>Tab</code> Switch view, <code>Esc</code> Close modal</td>
+    <td>🔗 <b>Drive Links</b></td>
+    <td>Copy a link to a file of your drive and open it later in your own browser. It works only for people who can open the same storage</td>
   </tr>
   <tr>
-    <td>💾 <b>IndexedDB Caching</b></td>
-    <td>High-speed local thumbnail and blob caching via HTML5 <code>IndexedDB</code> engine for instant loading</td>
+    <td>⌨️ <b>Keyboard</b></td>
+    <td>Everything works without a mouse. <code>?</code> shows all keys</td>
   </tr>
   <tr>
-    <td>🚀 <b>User & Bot Login Modes</b></td>
-    <td>Flexibility to store files in Telegram <b>Saved Messages</b> (User) or a <b>Private Channel</b> (Bot Token)</td>
+    <td>🌗 <b>Light & Dark</b></td>
+    <td>Like the system, or as you choose. Made for computers, tablets and phones</td>
   </tr>
   <tr>
-    <td>📱 <b>Progressive Web App (PWA)</b></td>
-    <td>ServiceWorker app-shell caching, offline capabilities, and one-click native PWA installation banner</td>
-  </tr>
-  <tr>
-    <td>📊 <b>Storage Analytics Modal</b></td>
-    <td>Interactive storage breakdown charts detailing file types, total items, and channel statistics</td>
-  </tr>
-  <tr>
-    <td>🎯 <b>Interactive Onboarding Tour</b></td>
-    <td>Guided spotlight tour for first-time users highlighting key features and controls</td>
+    <td>🎯 <b>Tour & Setup Guide</b></td>
+    <td>A short tour at the first start, and a guide to the API ID, bots and storage channels</td>
   </tr>
 </table>
 
@@ -146,7 +155,7 @@ Just open the [website](https://atanu.tech/Telegram.com/) and log in. To run it 
 
 **Prerequisites**
 
-- Node.js 18+ and `npm`
+- Node.js 22 or newer and `npm`
 - Telegram API credentials (`api_id` and `api_hash`) from [my.telegram.org](https://my.telegram.org)
 
 ```bash
@@ -167,11 +176,17 @@ VITE_TELEGRAM_API_HASH=your_api_hash_here
 ## 🛠️ Build / Run
 
 ```bash
+npm run demo       # try everything with sample files at http://localhost:3900, without a Telegram account
 npm run dev        # dev server, then open http://localhost:3000
+npm test           # all tests, against a small Telegram that runs in memory
 npm run build      # production build into dist/
 npm run preview    # preview the build
 npm run deploy     # build and publish dist/ to GitHub Pages
 ```
+
+In the demo any phone number works. The login code is `12345`, the password `demo`. It can't reach the real Telegram.
+
+**Browsers:** Chrome and Edge 123, Firefox 125, Safari 17.5, or newer.
 
 ---
 
@@ -190,9 +205,10 @@ npm run deploy     # build and publish dist/ to GitHub Pages
 | ⚡ Application Logic | Vanilla JavaScript (ES Modules, no heavy frameworks) |
 | ✈️ Telegram API | [GramJS (`telegram`)](https://gram.js.org/) MTProto Client |
 | 📦 Build Tool | [Vite](https://vitejs.dev/) + `vite-plugin-node-polyfills` |
-| 📦 Compression | [fflate](https://github.com/101arrowz/fflate) for client-side ZIP packaging |
-| 💾 Local Caching | HTML5 `IndexedDB` Engine (`idb-cache.js`) |
-| 📱 PWA & Offline | Web App Manifest & ServiceWorker Shell (`sw.js`) |
+| 📦 ZIP | Own streaming writer with ZIP64 (`js/zip.js`) |
+| 💾 Thumbnails | `IndexedDB` (`js/idb-cache.js`) |
+| 📱 PWA, Offline, Downloads | Web App Manifest & Service Worker (`public/sw.js`) |
+| 🧪 Tests | Node's own test runner, no extra packages |
 
 ---
 
@@ -204,61 +220,57 @@ Telegram Drive uses a client-side architecture with zero intermediary servers. M
 
 ```mermaid
 graph TB
-    subgraph UI["🎨 UI Layer (index.html)"]
-        SIDEBAR[Sidebar Navigation]
-        GRID[Drive File Grid & List]
-        PREVIEW[Media Preview Modal]
-        MESSENGER[Messenger Attachment View]
+    subgraph Browser["🌐 Your browser"]
+        UI["🎨 Screens (js/ui/)<br/>drive, chats, preview, storage"]
+        STORE["🗂 DriveStore<br/>list of files and folders"]
+        JOBS["⚡ Jobs and TransferQueue<br/>uploads, downloads, ZIP"]
+        CHATS["💬 Chats"]
+        GRAMJS["✈️ GramJS (MTProto)"]
+        SW["📥 Service Worker<br/>downloads, video, offline"]
+        IDB["💾 IndexedDB<br/>thumbnails"]
+        LS["🔑 localStorage<br/>login, copy of the list"]
     end
 
-    subgraph Logic["⚡ Application Engine (js/app.js & js/messenger.js)"]
-        STATE[State & Metadata Manager]
-        AUTH[Auth Manager - User / Bot]
-        MTPROTO[GramJS MTProto Client]
-        ZIP[fflate ZIP Compressor]
+    subgraph Telegram["☁️ Telegram"]
+        FILES["Saved Messages or a channel:<br/>your files"]
+        INDEX["filedb.json<br/>#TelegramDriveDatabase"]
+        DIALOGS["Your chats"]
     end
 
-    subgraph Storage["💾 Client Cache (js/idb-cache.js)"]
-        IDB[IndexedDB Cache]
-        LS[localStorage Credentials]
-    end
-
-    subgraph Telegram["☁️ Telegram Data Centers"]
-        SAVED[Saved Messages / Private Channel]
-        DBMSG[Pinned filedb.json Database Message]
-    end
-
-    UI --> Logic
-    STATE -->|Store session / keys| LS
-    AUTH -->|Direct WebSocket WSS| MTPROTO
-    MTPROTO -->|Upload / Download| SAVED
-    MTPROTO -->|Sync Database JSON| DBMSG
-    MTPROTO -->|Cache Thumbnails| IDB
-    ZIP -->|Folder Export| GRID
+    UI --> STORE
+    UI --> JOBS
+    UI --> CHATS
+    UI --> IDB
+    STORE --> LS
+    STORE --> GRAMJS
+    JOBS --> GRAMJS
+    CHATS --> GRAMJS
+    JOBS --> SW
+    GRAMJS <-->|WebSocket| FILES
+    GRAMJS <-->|WebSocket| INDEX
+    GRAMJS <-->|WebSocket| DIALOGS
 ```
 
-### 🔄 Database Hydration & File Upload Pipeline
+### 🔄 Opening the Drive and Uploading
 
 ```mermaid
 sequenceDiagram
-    participant User as 👤 User
-    participant App as ⚡ Telegram Drive App
-    participant GramJS as ✈️ GramJS MTProto
-    participant Telegram as ☁️ Telegram DC
+    participant User as 👤 You
+    participant App as ⚡ Telegram Drive
+    participant Telegram as ☁️ Telegram
 
-    User->>App: Open Web Application
-    App->>GramJS: Initialize MTProto Client session
-    GramJS->>Telegram: Fetch pinned #TelegramDriveDatabase message
-    Telegram-->>GramJS: Return filedb.json
-    GramJS-->>App: Parse JSON & hydrate folder state
-    App->>User: Display hydrated Drive & files
+    User->>App: Open the app
+    App->>Telegram: Look for the newest #TelegramDriveDatabase message
+    Telegram-->>App: filedb.json
+    App->>User: Folders and files
 
-    User->>App: Drag & Drop File / Folder
-    App->>GramJS: Send File as Document Message
-    Telegram-->>GramJS: Document Message Created (msgId)
-    App->>App: Update in-memory filedb.json tree
-    App->>GramJS: Update & re-pin #TelegramDriveDatabase message
-    App->>User: Show Upload Complete Toast
+    User->>App: Drop a file
+    App->>Telegram: Six pieces of 512 KB at a time
+    App->>Telegram: Send them as one document
+    Telegram-->>App: Number of the message (one tick)
+    App->>Telegram: New filedb.json
+    App->>Telegram: Delete the old one
+    App->>User: Saved (two ticks)
 ```
 
 ---
@@ -266,31 +278,26 @@ sequenceDiagram
 ## 📁 Project Structure
 
 ```
-Telegram Drive Serverless/
+Telegram.com/
 │
-├── 📄 index.html              # Main SPA HTML structure (modals, drive grid, players)
-├── 📄 Architecture.md         # Comprehensive technical architecture & file matrix
-├── 📄 CHANGELOG.md            # Project release logs and features history
-├── 📄 README.md               # Application documentation
-├── 📄 package.json            # Dependencies & npm build scripts
-├── 📄 vite.config.js          # Vite bundler & Node polyfill configuration
+├── 📄 index.html              # The page
+├── 📄 vite.config.js          # Build settings
+├── 📄 Architecture.md         # How it works inside
+├── 📄 CHANGELOG.md            # What changed when
 │
-├── 📂 docs/                # README pictures (animated SVG)
+├── 📂 js/                     # Logic, without any screen
+│   ├── ⚡ app.js              # Start: login, storage, list of files, page
+│   ├── 🗂 drive-store.js      # Loads, merges and saves filedb.json
+│   ├── 📤 uploader.js         # Uploads (with transfers.js, jobs.js)
+│   ├── 📥 downloader.js       # Downloads (with streams.js, saving.js, zip.js)
+│   ├── 💬 chats.js            # Chats, messages, search
+│   └── 📂 ui/                 # Screens, menus, dialogs, keyboard
 │
-├── 📂 public/
-│   ├── 📱 manifest.json       # Web App Manifest for PWA installation
-│   ├── ⚡ sw.js               # ServiceWorker offline app-shell cache
-│   ├── 📥 sw-download.js      # ServiceWorker download stream for big files
-│   └── 🖼️ favicon2.png        # Telegram Drive custom icon
-│
-├── 📂 css/
-│   ├── 🎨 style.css           # Main application styles, themes, modals & grid
-│   └── 🎨 messenger.css       # Messenger view, chat bubbles & album attachment styles
-│
-└── 📂 js/
-    ├── ⚡ app.js              # Core SPA logic, auth, drive state & GramJS upload/download
-    ├── ✈️ messenger.js        # Messenger view engine, Telegram chat scanner & deep links
-    └── 💾 idb-cache.js        # IndexedDB thumbnail & media caching engine
+├── 📂 css/                    # tokens.css has all colours and sizes
+├── 📂 public/                 # Icons, manifest, service worker
+├── 📂 build/                  # Two small Vite plugins: offline list, demo
+├── 📂 tests/                  # Tests, and the Telegram that runs in memory
+└── 📂 docs/                   # Pictures, design notes
 ```
 
 ---
@@ -298,28 +305,31 @@ Telegram Drive Serverless/
 ## 🚀 How to Use
 
 1. Open the [website](https://atanu.tech/Telegram.com/) (or `npm run dev`)
-2. Log in with your **phone number** (files go to Saved Messages) or a **bot token + Channel ID** (files go to a private channel; add the bot as an admin with posting rights)
+2. Log in with your **phone number** (files go to Saved Messages, or to a channel of your choice) or a **bot token + Channel ID** (files go to that channel; add the bot as an admin who may post, edit and delete messages)
 3. Drag files or whole folders into My Drive, or press `Ctrl+U`
-4. Right-click a file or folder to rename, move, star, color, download, or download a folder as `.zip`
-5. Open **Messenger** to see every attachment in your chats and import it into Drive
-6. Install it as an app from the browser's install button (PWA)
+4. Right-click a file or folder (long press on a phone) to rename, move, star, color, or download it; folders arrive as `.zip`
+5. **Drive All Files** shows everything in your storage chat, also what is not in My Drive yet
+6. **Chats & Channels** has your chats, with a search for files in all of them
+7. Install it as an app from the browser's install button (PWA)
 
-**Keyboard:** `Ctrl+U` upload · `F2` rename · `Backspace` go back · `Tab` switch view · `Esc` close
+**Keyboard:** `Ctrl+U` upload · `/` search · `Enter` open · `Space` select · `F2` rename · `Delete` to the trash · `Backspace` one folder up · `Tab` next place · `Esc` close · `?` all keys
 
 ---
 
 ## 📌 Roadmap
 
+| | |
+|---|---|
 | ✅ Done | 100% Client-side serverless MTProto connection via GramJS |
 | ✅ Done | Saved Messages (User) & Channel (Bot) storage backends |
 | ✅ Done | Full folder management (create, nested trees, rename, move, color tags) |
-| ✅ Done | Rich media previews (Images, Video, Audio player, PDF, Code syntax) |
+| ✅ Done | Rich media previews (Images, Video, Audio player, PDF, Text and code) |
 | ✅ Done | IndexedDB local thumbnail caching engine |
-| ✅ Done | Client-side ZIP folder export via `fflate` |
+| ✅ Done | Client-side ZIP export of whole folders, streamed |
+| ✅ Done | Parallel multi-part uploads and downloads with pause and resume |
 | ✅ Done | Telegram chat scanner ("Drive All Files") & album rendering |
 | ✅ Done | Progressive Web App (PWA) installation support |
 | ✅ Done | Keyboard navigation shortcuts & context-aware header search |
-| 📋 Planned | Parallel multi-part chunked uploads for faster transfer |
 | 📋 Planned | Client-side AES-256 file encryption before transmission |
 | 📋 Planned | WebDAV server bridge integration |
 | 📋 Planned | Built-in PDF annotation and doc editor |
@@ -332,13 +342,16 @@ Telegram Drive Serverless/
 In your own Telegram: Saved Messages (user login) or your private channel (bot login). The folder tree is the `filedb.json` file in a message with the `#TelegramDriveDatabase` caption. Don't delete that message.
 
 **Q: Does any server see my login?**
-No. The session is kept in your browser's `localStorage` and the app talks to Telegram directly.
+No. The app talks to Telegram directly. The session is kept in your browser's `localStorage` and is not encrypted there, so log out on computers that you share.
 
-**Q: Why can't I use Messenger with a bot login?**
-The Messenger view reads your chats, which needs a user (phone) session.
+**Q: What happens if two tabs or devices change the drive at the same time?**
+Both changes are kept. Before it saves, the app looks for a newer list in Telegram and merges the two.
+
+**Q: Why is Chats & Channels missing with a bot login?**
+It reads your chats, which needs a user (phone) session.
 
 **Q: Is it really unlimited?**
-It uses Telegram's normal cloud storage, so Telegram's own per-file limits apply.
+Telegram sets no limit on the total. One file can have up to 2 GB, or 4 GB with Telegram Premium.
 
 ---
 
@@ -347,7 +360,7 @@ It uses Telegram's normal cloud storage, so Telegram's own per-file limits apply
 Contributions, issues and feature requests are welcome! Fork the repo, create a branch (`git checkout -b feature/AmazingFeature`), commit, push and open a Pull Request.
 
 - Use clean **Vanilla JavaScript (ES Modules)**; avoid heavy frontend frameworks.
-- Run `npm run build` before a PR to check the bundle builds.
+- Run `npm test` and `npm run build` before a PR. `npm run demo` shows your change with sample files.
 - Use conventional commits (`feat:`, `fix:`, `docs:`, `style:`).
 
 ---
@@ -387,7 +400,7 @@ The built web app (the deployed bundle) also includes third-party code under its
 ## 🙏 Acknowledgements
 
 * [GramJS](https://gram.js.org/), the MTProto client for JavaScript
-* [fflate](https://github.com/101arrowz/fflate), for ZIP in the browser
+* [Phosphor Icons](https://phosphoricons.com/), and the typefaces Bricolage Grotesque and Instrument Sans
 * [Vite](https://vitejs.dev/)
 * Telegram, for the cloud
 

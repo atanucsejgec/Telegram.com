@@ -2,6 +2,34 @@
 
 All notable changes to the Telegram Drive Serverless project will be documented in this file.
 
+## [2026-12-28 10:35 PM IST]
+
+### Fixed
+- **Uploads of 20 MB and more failed.** Every file from that size on ended with an error. Uploads now work up to Telegram's limit of 2 GB, or 4 GB with Telegram Premium.
+- **"Please wait" answers of Telegram** (`FLOOD_WAIT`) were never recognised, so the app went on asking and failed. It now waits as long as Telegram wants, and says so.
+- **Changes could get lost** when two tabs or devices used the drive, when a save failed, or when the list of files wasn't found and an empty one was started. Changes are merged now, a failed save stays visible and is tried again, and files that an older version lost sight of can be put back.
+- **The service worker could not be installed**, because it wanted to store files that didn't exist. The build now writes the list itself, so the app starts offline.
+- Failed uploads and downloads disappeared, and a paused download blocked all others. Failed ones stay in the list with the reason and "Try again".
+- Deleting a folder also destroyed files that were already in the trash.
+- A login that was ended on another device went unnoticed, and every action failed. The app now says so and shows the login page.
+- Texts from Telegram could run as code in the page. All of them are escaped now, and a Content Security Policy forbids scripts from anywhere else.
+- Chats: the list stopped loading if one chat had no last message, Back on a computer cut off the open chat, and characters like `**` vanished from messages.
+
+### Added
+- Uploads can be paused and resumed like downloads, both can be tried again, and the page warns before it is closed too early. Uploaded videos get a picture.
+- Undo for moving and for the trash. Folders keep their structure in the trash and can be restored whole.
+- Videos play while they load. A folder is written as ZIP while its files arrive, also above 4 GB, and can be cancelled.
+- Sending a file from the drive to a chat, and drives in channels where you may only read.
+- Selecting ranges with Shift and with the keyboard, long press and swipe on phones, a list of all keys (`?`).
+- `npm run demo` (the whole app with sample files, without Telegram) and `npm test`.
+
+### Changed
+- **New design** for all pages, light and dark, on computers, tablets and phones. Squares stand for the pieces in which Telegram stores files. See [docs/DESIGN.md](docs/DESIGN.md).
+- The code is split into small files: logic in `js/`, screens in `js/ui/`. `js/messenger.js`, `css/style.css`, `css/messenger.css`, `public/sw-download.js` and the package `fflate` are gone.
+- Fonts and icons are part of the app. It no longer loads anything from other servers.
+- The app needs Chrome or Edge 123, Firefox 125, Safari 17.5, or newer. Older browsers show a message.
+- Existing drives open as before. The format of `filedb.json` stays compatible with the previous version.
+
 ## [2026-09-14 09:50 PM IST]
 
 ### Fixed
